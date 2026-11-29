@@ -1,0 +1,81 @@
+question_id,title,hand_label,set
+79678358,selenium driver needs Chrome version 138,Applying,development
+79608369,Bars not fitting to X-axis ticks in a Seaborn distplot,Evaluating,development
+79823115,dataclass __repr__ shows init=False members,Understanding,development
+79586200,Use anyc_playwright within multithreaded Prefect flow (`_channel` seems to be `None`),Applying,development
+79711957,How to use SphericalWarper from OpenCV in python?,Applying,development
+79664893,Average distance of any point of a disk to its boundary,Applying,development
+79767693,Explain a class that appears to extend itself,Understanding,development
+79827697,"Looking for proportion of prime numbers in a list, error in code",Evaluating,development
+79601117,Plotly Express with Animation Frame: Having Issues with Legend and Displaying Points,Evaluating,development
+79774289,"Running flake8 linter in JupyterLab, getting E303 false positives",Applying,development
+79802641,Micromamba crashes with null pointer dereference error,Evaluating,development
+79775863,Portal users can`t see product model,Applying,development
+79759806,Python - Custom package visible but contained functions are not,Evaluating,development
+79575941,Why does RandomForestClassifier in scikit-learn predict even on all-NaN input?,Understanding,development
+79802716,Expanding np.memmap,Evaluating,development
+79653320,"Will pip uninstall package dependencies, if the package installation failed?",Remembering,development
+79664199,Clicking on an example so that it directly displays the expected output without requiring the user to press Enter?,Applying,development
+79742696,"In Python, how do I iterate operation over several lists and return an updated list for each?",Applying,development
+79614484,Triangle of partition numbers in Python,Applying,development
+79615493,"InfluxDB 2.0 Client Stops Writing After Few Hours (Notifications Still Received, Container Restart Fixes Temporarily)",Evaluating,development
+79761269,Best way to assign a scalar to a new DataFrame column with a specific dtype,Evaluating,development
+79591304,Azure Function App -Calling a function in another file from function_app.py,Applying,development
+79626356,Split a column of string into list of list,Applying,development
+79746284,One liner for printing python's path,Applying,development
+79671650,Sympy matrix inverse only works with method='LU',Analyzing,development
+79594750,The output changes in a seemingly deterministic code,Evaluating,development
+79581046,lock specific dependency versions with `uvx` (uv tool run),Applying,development
+79806408,BPTK-Py: base ** variable_exponent in equation returns 1.0; np.power/np.log not supported on Converter,Evaluating,development
+79766168,"Pycharm: ""Python Interpreter exited with non-zero exit code -1"" when connecting to an existing Docker Compose Service",Applying,development
+79635282,PyTorch Installation fails on MacBook ARM64,Applying,development
+79701884,Indicating which column wins in a df.min() call,Applying,development
+79576316,Exceptions being hidden by asyncio Queue.join(),Evaluating,development
+79802481,Output of for loop filling down in dataframe instead of returning corresponding values for each row,Evaluating,development
+79830355,"Installed bcrypt with pip in a docker container, but getting ModuleNotFoundError",Evaluating,development
+79608662,How can I upgrade Pandas via pip?,Applying,development
+79591317,how to have a fixed azimuth and elevation of a GLTextItem,Applying,development
+79699630,Altair sorting a layered chart with mark_errorbar doesn't work,Evaluating,development
+79570287,python 3 - concurrent.futures - get thread number without adding a function,Applying,development
+79582846,The Python MCP server with STDIO transport throws an 'Error: SSE connection not established' when attempting to connect via MCP Inspector,Evaluating,development
+79615747,Is polars bracket indexing to select a column discouraged?,Evaluating,development
+79661002,"Typing a callable with ParamSpec or no args (`Callable[P, Any] | Callable[[], Any]`)",Applying,held-out
+79630339,Use return type of other function for type annotation,Applying,held-out
+79603293,Python Pandas Interpolate nan columns with respect to the column values,Applying,held-out
+79606201,How to update a leaf variable in PyTorch,Applying,held-out
+79700637,Python3 dictionary being modified at another thread does not show changes after those modifications at the original thread,Evaluating,held-out
+79703190,How to identify contours using OpenCV or traditional methods？,Applying,held-out
+79798294,Cython memoryview pointer to empty array,Applying,held-out
+79815438,"Django check at runtime if code is executed under ""runserver command"" or not",Applying,held-out
+79653348,Efficiently group IDs by two keys into a 2D array of lists,Applying,held-out
+79583700,Pandas's .gt() and .lt() not working when chained together,Evaluating,held-out
+79797685,Creating a screenshot of the full screen using selenium in headless mode?,Applying,held-out
+79576931,Accepting image input while rejecting non-image inputs python,Applying,held-out
+79847396,Print go back one line and clear not working in PowerShell + Python,Evaluating,held-out
+79626153,Why am I getting an extra space here?,Understanding,held-out
+79744217,WindowsDowndate tool error: AttributeError: type object 'PathEx' has no attribute '_from_parts',Evaluating,held-out
+79786958,fpdf and fpdf2 don't have the table attribute,Evaluating,held-out
+79676446,Different Pillow versions yielding different grayscale values for the same image,Analyzing,held-out
+79767580,Populate a blender PointCloud via python API with numpy data,Applying,held-out
+79646778,How do you extract key/value from a function in a dict comprehension?,Applying,held-out
+79798928,Access expected type in Pydantic within a field wrap validator using the annotated pattern,Applying,held-out
+79816994,Discord command not showing when bot is up,Evaluating,held-out
+79755952,How to print the tuples in a more user-friendly way,Applying,held-out
+79813176,VS Code does not recognize any Python interpreter,Applying,held-out
+79768767,"Unexpected behavior of mypy with TypeVar, Generic, and decorators",Understanding,held-out
+79721444,transformers Pylance reportPrivateImportUsage,Applying,held-out
+79705856,How to change color in grouped plotly bar plot,Applying,held-out
+79734461,Why does Gmail API override the Date header even with internalDateSource: 'dateHeader' and deleted: true in users.messages.insert?,Understanding,held-out
+79750812,"Creating git subtree repo that can import Python files as from ""fake"" namespace",Applying,held-out
+79628522,Create a table with multiple columns and values to PostgreSQL,Applying,held-out
+79703164,Why does the button recognize clicks despite deactivation?,Understanding,held-out
+79787529,Subtlety in initializing attributes with methods in modules from the `equinox` `jax` library,Understanding,held-out
+79807775,"Why does appending data with PySpark raise a ""SQLServerException: CREATE TABLE permission denied"" exception?",Understanding,held-out
+79701742,Map one type to another and make type checker understand,Applying,held-out
+79638858,How to face name mangling with two non-nested public classes with private attributes,Applying,held-out
+79574131,Why does BeautifulSoup in Python give me an unexpected output?,Evaluating,held-out
+79750033,polars `write_parquet` to S3 with partitions makes local copy,Understanding,held-out
+79654128,pip can't install mostlyai[local] resolution-too-deep,Applying,held-out
+79799270,How to reuse a Django model for multiple relationships,Creating,held-out
+79700371,"In-place, strictly In-place, and O(1) space algorithms",Analyzing,held-out
+79769701,Positions of vectors wrong in matplotlib.pyplot.quiver,Evaluating,held-out
