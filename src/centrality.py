@@ -4,6 +4,8 @@ For each of the ~20 nodes selected in graph.py, computes:
 
   in-degree    number of distinct users who answered this user's questions
   out-degree   number of distinct users whose questions this user answered
+  in/out-degree centrality   the same divided by n - 1 (share of the other
+               users in the graph a node is linked to)
   (weighted versions count questions instead of distinct users)
   hub          HITS hub score: high when the user answers people who are
                themselves strong authorities
@@ -32,6 +34,9 @@ from graph import DATA, FIGURES, build_graph, load_data, role, select_top_nodes
 
 def centrality_table(H, G):
     hubs, auths = nx.hits(H, max_iter=1000, normalized=True)
+    # Degree centrality = degree / (n - 1): the share of the other users a
+    # node is linked to, so values are comparable across graph sizes.
+    in_c, out_c = nx.in_degree_centrality(H), nx.out_degree_centrality(H)
     full_hubs, full_auths = nx.hits(G, max_iter=1000, normalized=True)
     hub_rank = {n: i + 1 for i, n in enumerate(sorted(G, key=full_hubs.get, reverse=True))}
     auth_rank = {n: i + 1 for i, n in enumerate(sorted(G, key=full_auths.get, reverse=True))}
@@ -43,6 +48,8 @@ def centrality_table(H, G):
             "role": role(H, n),
             "in_degree": H.in_degree(n),
             "out_degree": H.out_degree(n),
+            "in_degree_centrality": in_c[n],
+            "out_degree_centrality": out_c[n],
             "in_degree_w": H.in_degree(n, weight="weight"),
             "out_degree_w": H.out_degree(n, weight="weight"),
             "hub": hubs[n],
@@ -75,8 +82,8 @@ def plot_hits(df, path):
 
 
 def markdown(df):
-    cols = ["name", "role", "in_degree", "out_degree", "in_degree_w", "out_degree_w",
-            "hub", "authority"]
+    cols = ["name", "role", "in_degree", "out_degree", "in_degree_centrality",
+            "out_degree_centrality", "in_degree_w", "out_degree_w", "hub", "authority"]
     head = "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n"
     body = ""
     for r in df[cols].itertuples(index=False):

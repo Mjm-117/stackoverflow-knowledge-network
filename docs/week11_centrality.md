@@ -26,30 +26,30 @@ A plain "top 20 most active users" filter returns 20 answerers with only 3 edges
 
 ## Centrality table (filtered 20-node graph)
 
-In / out = distinct users. "(w)" = weighted by number of questions. Hub and authority are weighted HITS scores, each normalised to sum to 1. Full-graph ranks are out of 2,920 users.
+In / out = distinct users. In- and out-degree centrality = in / out divided by n − 1 = 19, i.e. the share of the other 19 users a node is linked to. "(w)" = weighted by number of questions. Hub and authority are weighted HITS scores, each normalised to sum to 1. Full-graph ranks are out of 2,920 users.
 
-| User | Role | In | Out | In (w) | Out (w) | Hub | Authority | Full hub rank | Full auth. rank |
-|---|---|---|---|---|---|---|---|---|---|
-| mozway | answerer | 0 | 9 | 0 | 10 | **0.271** | 0 | 21 | – |
-| chrslg | answerer | 0 | 6 | 0 | 7 | 0.182 | 0 | 6 | – |
-| Aadvik | both | 2 | 7 | 3 | 7 | 0.180 | 0.073 | 17 | **7** |
-| furas | answerer | 0 | 7 | 0 | 7 | 0.167 | 0 | **1** | – |
-| jackal | both | 1 | 3 | 2 | 5 | 0.123 | 0.075 | **2** | 237 |
-| PaulS | answerer | 0 | 3 | 0 | 3 | 0.077 | 0 | 36 | – |
-| Lucas P | asker | 4 | 0 | 4 | 0 | 0 | **0.098** | – | 166 |
-| Despicable me | asker | 3 | 0 | 3 | 0 | 0 | 0.085 | – | 16 |
-| Rapid1898 | asker | 2 | 0 | 4 | 0 | 0 | 0.074 | – | **5** |
-| Arafat R. | asker | 2 | 0 | 2 | 0 | 0 | 0.062 | – | 235 |
-| Matta | asker | 2 | 0 | 2 | 0 | 0 | 0.062 | – | 232 |
-| orange | asker | 2 | 0 | 2 | 0 | 0 | 0.062 | – | 282 |
-| Giampaolo Levorato | asker | 2 | 0 | 2 | 0 | 0 | 0.062 | – | 284 |
-| Jessica | asker | 2 | 0 | 2 | 0 | 0 | 0.062 | – | 157 |
-| learner | asker | 3 | 0 | 3 | 0 | 0 | 0.051 | – | 11 |
-| AL-zami | asker | 2 | 0 | 2 | 0 | 0 | 0.048 | – | 18 |
-| SpinningCubes | asker | 2 | 0 | 2 | 0 | 0 | 0.048 | – | 23 |
-| lane-h-rogers | asker | 2 | 0 | 2 | 0 | 0 | 0.048 | – | 323 |
-| Daniel Louw | asker | 2 | 0 | 2 | 0 | 0 | 0.048 | – | 34 |
-| So Few Against So Many | asker | 2 | 0 | 2 | 0 | 0 | 0.042 | – | 161 |
+| User | Role | In | Out | In-degree centrality | Out-degree centrality | In (w) | Out (w) | Hub | Authority | Full hub rank | Full auth. rank |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mozway | answerer | 0 | 9 | 0 | 0.474 | 0 | 10 | **0.271** | 0 | 21 | – |
+| chrslg | answerer | 0 | 6 | 0 | 0.316 | 0 | 7 | 0.182 | 0 | 6 | – |
+| Aadvik | both | 2 | 7 | 0.105 | 0.368 | 3 | 7 | 0.180 | 0.073 | 17 | **7** |
+| furas | answerer | 0 | 7 | 0 | 0.368 | 0 | 7 | 0.167 | 0 | **1** | – |
+| jackal | both | 1 | 3 | 0.053 | 0.158 | 2 | 5 | 0.123 | 0.075 | **2** | 237 |
+| PaulS | answerer | 0 | 3 | 0 | 0.158 | 0 | 3 | 0.077 | 0 | 36 | – |
+| Lucas P | asker | 4 | 0 | 0.211 | 0 | 4 | 0 | 0 | **0.098** | – | 166 |
+| Despicable me | asker | 3 | 0 | 0.158 | 0 | 3 | 0 | 0 | 0.085 | – | 16 |
+| Rapid1898 | asker | 2 | 0 | 0.105 | 0 | 4 | 0 | 0 | 0.074 | – | **5** |
+| Arafat R. | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.062 | – | 235 |
+| Matta | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.062 | – | 232 |
+| orange | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.062 | – | 282 |
+| Giampaolo Levorato | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.062 | – | 284 |
+| Jessica | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.062 | – | 157 |
+| learner | asker | 3 | 0 | 0.158 | 0 | 3 | 0 | 0 | 0.051 | – | 11 |
+| AL-zami | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.048 | – | 18 |
+| SpinningCubes | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.048 | – | 23 |
+| lane-h-rogers | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.048 | – | 323 |
+| Daniel Louw | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.048 | – | 34 |
+| So Few Against So Many | asker | 2 | 0 | 0.105 | 0 | 2 | 0 | 0 | 0.042 | – | 161 |
 
 ("–" means a zero score, which puts the user in a tie at the bottom of the full-graph ranking.)
 

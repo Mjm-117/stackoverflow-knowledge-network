@@ -75,24 +75,24 @@ Most askers appear once, get help and leave. A small group of regulars carries a
 
 ![HITS](../figures/hits.png)
 
-| User | Role | In | Out | Hub | Authority | Full hub rank | Full auth. rank |
-|---|---|---|---|---|---|---|---|
-| mozway | answerer | 0 | 9 | **0.271** | 0 | 21 | – |
-| chrslg | answerer | 0 | 6 | 0.182 | 0 | 6 | – |
-| Aadvik | both | 2 | 7 | 0.180 | 0.073 | 17 | **7** |
-| furas | answerer | 0 | 7 | 0.167 | 0 | **1** | – |
-| jackal | both | 1 | 3 | 0.123 | 0.075 | **2** | 237 |
-| PaulS | answerer | 0 | 3 | 0.077 | 0 | 36 | – |
-| Lucas P | asker | 4 | 0 | 0 | **0.098** | – | 166 |
-| Despicable me | asker | 3 | 0 | 0 | 0.085 | – | 16 |
-| Rapid1898 | asker | 2 | 0 | 0 | 0.074 | – | **5** |
-| *(11 more askers, authority 0.042–0.062)* | | | | | | | |
+| User | Role | In | Out | In-degree centrality | Out-degree centrality | Hub | Authority | Full hub rank | Full auth. rank |
+|---|---|---|---|---|---|---|---|---|---|
+| mozway | answerer | 0 | 9 | 0 | 0.474 | **0.271** | 0 | 21 | – |
+| chrslg | answerer | 0 | 6 | 0 | 0.316 | 0.182 | 0 | 6 | – |
+| Aadvik | both | 2 | 7 | 0.105 | 0.368 | 0.180 | 0.073 | 17 | **7** |
+| furas | answerer | 0 | 7 | 0 | 0.368 | 0.167 | 0 | **1** | – |
+| jackal | both | 1 | 3 | 0.053 | 0.158 | 0.123 | 0.075 | **2** | 237 |
+| PaulS | answerer | 0 | 3 | 0 | 0.158 | 0.077 | 0 | 36 | – |
+| Lucas P | asker | 4 | 0 | 0.211 | 0 | 0 | **0.098** | – | 166 |
+| Despicable me | asker | 3 | 0 | 0.158 | 0 | 0 | 0.085 | – | 16 |
+| Rapid1898 | asker | 2 | 0 | 0.105 | 0 | 0 | 0.074 | – | **5** |
+| *(11 more askers, authority 0.042–0.062)* | | | | | | |  |  | |
 
 The full 20-row table is in [docs/week11_centrality.md](week11_centrality.md) and `data/centrality.csv`.
 
 Because edges point answerer → asker:
 
-- **Out-degree** is how many people a user teaches, and **in-degree** is how many people teach them.
+- **Out-degree** is how many people a user teaches, and **in-degree** is how many people teach them. **Degree centrality** divides these by n − 1 = 19: mozway is linked to 47% of the other users as a teacher, Lucas P to 21% as a learner.
 - A **hub** answers people who are also answered by other strong hubs: an expert working on the "busy" questions.
 - An **authority** is an asker whose questions draw strong hubs. It does **not** mean an expert, which is the reverse of how "authority" reads on the web.
 
