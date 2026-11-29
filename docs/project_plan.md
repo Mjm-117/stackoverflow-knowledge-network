@@ -27,8 +27,8 @@ Calendar: Week 8 ends Fri Oct 30. Week 10 is midterm break. The presentation vid
 | 9 | Pull the questions and their answers. Flatten them to CSV. Clean the data: strip HTML and code blocks, drop deleted users and questions without answers. | `src/clean.py`, `data/questions.csv`, `data/answers.csv` | Done |
 | 10 *(midterm break)* | Build the directed user graph (answerer → asker, weighted). Filter it to ~20 nodes. Draw it with node size for activity and edge width for the number of questions answered. | `src/graph.py`, `data/edges.csv`, `figures/user_graph.png` | Done |
 | 11 | Compute in-degree, out-degree, hub and authority (weighted HITS) for the 20 nodes. Compare with full-graph ranks. Write the interpretation. | `src/centrality.py`, `data/centrality.csv`, `figures/hits.png`, `docs/week11_centrality.md` | Done |
-| 12 | Classify every question into a Bloom's level by matching the verbs table against its title and body (rules for ties and for questions with no verb match). Spot-check a sample by hand. Build the Bloom's graph with one edge per (pair, level) and width = frequency. Draw it combined, or as the original graph plus one graph per level if cluttered. Summarise which levels the top answerers handle. | `src/blooms.py`, `data/question_blooms.csv`, `figures/blooms_*.png`, `docs/week12_blooms.md` | To do |
-| 13 | Finalise the results and write the report (data, method, graphs, centrality, Bloom's findings, limitations). Prepare the slides and record the presentation video. | `docs/report.md`, presentation video | To do |
+| 12 | Classify every question into a Bloom's level by matching the verbs table against its title and body (rules for ties and for questions with no verb match). Spot-check a sample by hand. Build the Bloom's graph with one edge per (pair, level) and width = frequency. Draw it combined, or as the original graph plus one graph per level if cluttered. Summarise which levels the top answerers handle. | `src/blooms.py`, `data/question_blooms.csv`, `figures/blooms_*.png`, `docs/week12_blooms.md` | Done |
+| 13 | Finalise the results and write the report (data, method, graphs, centrality, Bloom's findings, limitations). Prepare the slides and record the presentation video. | `docs/report.md`, presentation video | Report done; video to record |
 | 14 | Final check: re-run the pipeline from scratch, tidy the README and figures, and submit all deliverables (code, data, figures, report). | Submission | To do |
 
 ## Reproduce
@@ -38,4 +38,5 @@ python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01
 python src/clean.py
 python src/graph.py
 python src/centrality.py
+python src/blooms.py
 ```
