@@ -23,7 +23,7 @@ Full spec, design decisions and weekly plan: [docs/project_plan.md](docs/project
 | 10 | Directed user graph, ~20-node filter, drawing | done (`src/graph.py`, `figures/user_graph.png`) |
 | 11 | In/out-degree, hub and authority, interpretation | done (`src/centrality.py`, [docs/week11_centrality.md](docs/week11_centrality.md)) |
 | 12 | Bloom's classification and per-level graphs | done (`src/blooms.py`, [docs/week12_blooms.md](docs/week12_blooms.md)) |
-| 13 | Final write-up and presentation | report and slides done ([docs/report.md](docs/report.md), [presentation/](presentation/)); video to record |
+| 13 | Final write-up and presentation | done ([docs/report.md](docs/report.md), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
 
 ## Structure
 
