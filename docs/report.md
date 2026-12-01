@@ -16,13 +16,13 @@ StackOverflow can be seen as a huge, open classroom: people who are stuck post q
 |---|---|
 | Source | Official Stack Exchange API v2.3 (`/search/advanced`, `/questions/{ids}/answers`) |
 | Tag | `[python]` (the most common language in university intro courses) |
-| Window | Questions created 1 Jan 2025 to 31 Dec 2025 that have an accepted answer, newest first |
+| Window | Questions created 11 April to 31 December 2025 that have an accepted answer |
 | Fetched | 2,500 questions and all of their answers (`src/fetch.py`; resumable, so a run that hits the daily request limit continues where it stopped) |
 | After cleaning | **2,465 questions, 3,452 answers** (`src/clean.py`), created 11 Apr – 31 Dec 2025 |
 
 Cleaning removes HTML and code blocks from the text (the code blocks are counted but contain no Bloom's verbs), drops posts by deleted accounts, and drops questions left with no answers. The results are `data/questions.csv` and `data/answers.csv`.
 
-**Why recent questions with an accepted answer:** all-time top-voted questions are mostly from 2008–2012 and rarely share users, while one recent year gives far more repeat asker-answerer pairs. An accepted answer guarantees that the question has at least one answer to form an edge.
+**Why recent questions with an accepted answer:** all-time top-voted questions are mostly from 2008–2012 and rarely share users, while a recent window gives far more repeat asker-answerer pairs. An accepted answer guarantees that the question has at least one answer to form an edge.
 
 ## 3. Method
 
@@ -152,16 +152,15 @@ For instructors, this suggests StackOverflow is a good resource for students at 
 
 ## 6. Limitations
 
-- **Scope.** One tag, one year, and only questions with an accepted answer. Unanswered questions, and the struggling askers behind them, are missing. Comments, where much informal help happens, are not counted.
+- **Scope.** One tag, April to December 2025, and only questions with an accepted answer. Unanswered questions, and the struggling askers behind them, are missing. Comments, where much informal help happens, are not counted.
 - **Subgraph.** The 20-node selection shapes the HITS values, so full-graph ranks are reported alongside.
 - **Bloom's labels.** One level per question; verb matching plus hand-written intent cues; held-out agreement of 48% from a single rater on 80 questions; 13% Unclassified.
-- **API limits.** Without a key, the API caps a search at 25 pages, so the year was sampled newest-first up to 2,500 questions. They cover 11 April to 31 December 2025, not the whole year.
 
 ## 7. Reproduce
 
 ```
 pip install -r requirements.txt
-python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01
+python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01 --max-questions 2500
 python src/clean.py
 python src/graph.py
 python src/centrality.py

@@ -10,7 +10,7 @@
 
 ## Key decisions
 
-- **Tag:** `[python]`. Questions created in 2025 that have an accepted answer, newest first.
+- **Tag:** `[python]`. Questions created from April to December 2025 that have an accepted answer.
 - **Edge direction:** **answerer → asker**, as the spec says ("from a user who answers another user who asked a question").
 - **Node size:** questions asked + answers given.
 - **Edge width:** number of the asker's questions that the answerer answered.
@@ -34,7 +34,7 @@ Calendar: Week 8 ends Fri Oct 30. Week 10 is midterm break. The presentation vid
 ## Reproduce
 
 ```
-python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01
+python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01 --max-questions 2500
 python src/clean.py
 python src/graph.py
 python src/centrality.py

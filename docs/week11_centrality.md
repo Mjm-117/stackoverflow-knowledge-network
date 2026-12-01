@@ -1,6 +1,6 @@
 # Week 11: Centrality and interpretation
 
-Data: 2,465 `[python]` questions from 2025 that have an accepted answer, plus their 3,452 answers (after cleaning). Graph: users are nodes, and an edge **u → v** means *u answered a question asked by v*. Edge weight is the number of v's questions that u answered. Self-answers are excluded.
+Data: 2,465 `[python]` questions from April to December 2025 that have an accepted answer, plus their 3,452 answers (after cleaning). Graph: users are nodes, and an edge **u → v** means *u answered a question asked by v*. Edge weight is the number of v's questions that u answered. Self-answers are excluded.
 
 Reproduce with `python src/graph.py` and then `python src/centrality.py`. Numbers below are from `data/centrality.csv`.
 
@@ -78,6 +78,6 @@ Because edges point from answerer to asker:
 
 ## Limitations
 
-- One tag and one year, and only questions with an accepted answer. Questions that went unanswered are not in the network, so struggling askers are under-represented.
+- One tag, April to December 2025, and only questions with an accepted answer. Questions that went unanswered are not in the network, so struggling askers are under-represented.
 - The 20-node selection shapes the hub and authority values (see point 2), so the full-graph ranks are included alongside them.
 - Comments are not counted. A lot of informal help on StackOverflow happens in comments.
