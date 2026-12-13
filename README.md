@@ -2,15 +2,18 @@
 
 Build and analyze a knowledge network from StackOverflow, treating it as a massive, open-source classroom. The project combines social network analysis with text analysis to understand how users interact.
 
-## Plan (1-person option)
+## Planned features
 
-1. **Extract data** with the official Stack Exchange API for a tag relevant to university students (e.g. `python`, `java`, `data-structures`) and save it to CSV.
-2. **Build a directed graph**: users are nodes; an edge points from the answerer to the asker.
-   - Node size reflects questioning plus answering activity.
-   - Edge thickness reflects the number of questions answered between a pair of users.
-   - Filter by frequency to show ~20 nodes for a clear visualization.
-3. **Centrality report** for those nodes: in-degree, out-degree, hub value, and authority value, with an explanation of what they say about the network.
-4. **Bloom's taxonomy**: categorize each question into a Bloom's level using the verbs table. Draw one edge per level between a pair of users (or one graph per level if cluttered), with thickness showing frequency.
+**Project status: complete.** All four features in the original plan work and are tested. There are six [known bugs](#known-bugs), and none of them changes the conclusions.
+
+| Planned feature | Code | Output | Tests | Status |
+|---|---|---|---|---|
+| 1. **Extract data** for one tag from the Stack Exchange API and save it to CSV | `src/fetch.py`, `src/clean.py` | `data/questions.csv`, `data/answers.csv` | TC1, TC2, TC7, TC8 | Done (bugs B4, B5) |
+| 2. **Directed graph** of users, answerer → asker. Node size = activity, edge thickness = questions answered, filtered to 20 users | `src/graph.py` | `data/edges.csv`, `data/top_nodes.csv`, `figures/user_graph.png` | TC3, TC9, TC10 | Done |
+| 3. **Centrality report**: in-degree, out-degree, hub and authority, with an explanation | `src/centrality.py` | `data/centrality.csv`, `figures/hits.png`, [report section 5.2](docs/report.md#52-which-users-stand-out) | TC5, TC10 | Done |
+| 4. **Bloom's taxonomy**: a level for each question, and one edge per level between a pair of users | `src/blooms.py`, `data/blooms_verbs.csv` | `data/question_blooms.csv`, `data/blooms_edges.csv`, `figures/blooms_*.png` | TC4, TC6, TC11, TC12 | Done (bugs B1, B2, B3, B6) |
+
+The tests are in `tests/test_pipeline.py`, and [section 4 of the report](docs/report.md#4-test-cases-and-their-output) lists the input, expected output and result of each one. The hand labels used to check the Bloom's levels are in `data/blooms_spotcheck.csv`.
 
 ## Progress
 
@@ -24,13 +27,14 @@ Full spec, design decisions and weekly plan: [docs/project_plan.md](docs/project
 | 11 | In/out-degree, hub and authority, interpretation | done (`src/centrality.py`, [docs/week11_centrality.md](docs/week11_centrality.md)) |
 | 12 | Bloom's classification and per-level graphs | done (`src/blooms.py`, [docs/week12_blooms.md](docs/week12_blooms.md)) |
 | 13 | Final write-up and presentation | done ([docs/report.md](docs/report.md), [PDF](docs/report.pdf), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
+| 14 | Test cases, final checks and submission | done (`tests/`, [docs/report.pdf](docs/report.pdf)) |
 
 ## Structure
 
 ```
 data/          cleaned CSVs and results (raw API JSON goes in data/raw/, git-ignored)
 src/           fetch.py -> clean.py -> graph.py -> centrality.py -> blooms.py
-tests/         test cases, including one per known bug
+tests/         test cases for each feature and known bug, and a comparison of settings
 figures/       generated plots
 docs/          final report, project plan, weekly write-ups
 presentation/  slides
@@ -68,7 +72,7 @@ pip install pytest
 python -m pytest tests -v
 ```
 
-Expected result: `17 passed, 5 xfailed`. The five "xfailed" tests are the known bugs below.
+Expected result: `17 passed, 5 xfailed`. The five "xfailed" tests are known bugs B1–B5 below. `python tests/compare_settings.py` reproduces the settings comparison in section 6.2 of the report.
 
 **4. Optional: collect the data again**
 

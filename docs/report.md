@@ -97,7 +97,15 @@ I read 80 randomly chosen questions and labelled them by hand. I used the first 
 
 ## 4. Test cases and their output
 
-I tested the code in two ways. TC1–TC7 use small made-up inputs where the right answer is known. TC8–TC12 check that the real results are consistent and match this report. All of them are in `tests/test_pipeline.py`.
+All four features in the original plan are complete. The [README](../README.md#planned-features) lists the files and tests for each one.
+
+| What is tested | Testing criterion | Data used |
+|---|---|---|
+| TC1–TC7: each step of the code | Unit tests: the output must equal the known right answer | Small made-up inputs, written in [test_pipeline.py](../tests/test_pipeline.py) |
+| TC8–TC12: the real results | The counts must match each other and this report exactly | [questions.csv](../data/questions.csv), [answers.csv](../data/answers.csv) and the results in [data/](../data) |
+| Bloom's labels | Accuracy against the hand labels, compared with always guessing the most common level (section 5.5) | [blooms_spotcheck.csv](../data/blooms_spotcheck.csv) |
+
+No model was trained in this project. The labels come from fixed rules, and the part-of-speech tagger is a ready-made one from the nltk library.
 
 | Test | Input | Expected output | Result |
 |---|---|---|---|
@@ -114,7 +122,7 @@ I tested the code in two ways. TC1–TC7 use small made-up inputs where the righ
 | TC11 Bloom's network | The real CSVs | Per-level arrows plus unclassified answers add up to the original network; 32 level arrows among the 20 users | Pass |
 | TC12 Label check is reproducible | The 80 hand labels | The same match counts as section 5.5: 21 of 40 (development) and 19 of 40 (held-out) | Pass |
 
-A pass on TC12 means the counts match this report, not that the labels are accurate. Section 5.5 covers their accuracy.
+A pass on TC12 means the counts match this report, not that the labels are accurate. On accuracy, the labels did not beat the 55% baseline.
 
 TC6 counts as six separate tests, so the program reports:
 
@@ -215,7 +223,32 @@ The title cues roughly doubled the agreement, but the final rules still do no be
 
 The Bloom's results are best read as a description of the words people use when asking.
 
-## 6. Discussion: what kind of classroom is this?
+## 6. Discussion
+
+### 6.1 Expected and unusual results
+
+Some results fit what a question and answer site is for. A small group of regulars gives a large share of the answers, and many questions are about code that doesn't work.
+
+Three results were more unusual:
+
+- **No two users helped each other.** Some imbalance is normal, but there was not one mutual pair in 2,906. Part of the reason is that only 55 users both asked and answered, so there were few chances for it to happen.
+- **The top hub depends on the view.** mozway is first among the 20 users but 21st in the full network, where furas is first. Hub scores depend on who else is included, so they should be read together with the full ranks.
+- **The labelling rules did worse than guessing.** Matching verbs from a published table gave 48% on the held-out sample, below the 55% from always guessing Applying.
+
+### 6.2 Trying other settings
+
+I re-ran the analysis with different settings to see which results hold up (`tests/compare_settings.py`).
+
+| Setting changed | Result |
+|---|---|
+| Group size: 10, 15, 20, 25, 30, 40 or 50 users | mozway is the top hub every time. Lucas P is the top authority up to 25 users, and DGMS89 from 30 up. |
+| Title rule: lowest or most common level, instead of highest | 20 or 19 of 40 held-out matches, against 19 now |
+| Body rule: highest or lowest level, instead of most common | 19 or 17 of 40 |
+| No title cues | 10 of 40 |
+
+The top hub among the well-connected users is a stable result, but the top authority is not. For the labels, only the title cues made a real difference. Changing how the verbs are counted moves the score by two questions at most, so better accuracy would need a different technique, such as the trained classifier suggested in section 8.
+
+### 6.3 What kind of classroom is this?
 
 The network shows brief, one-way contacts, and the text shows mostly practical problems. Both fit a help desk, where someone arrives with a problem, gets it solved and leaves.
 
