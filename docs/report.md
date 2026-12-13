@@ -274,6 +274,4 @@ More detail is in the weekly write-ups on [centrality](week11_centrality.md) and
 
 ## 11. Use of generative AI
 
-I used Claude, through Claude Code, as an assistant for the code, tests, write-ups and slides. It also helped me write this report and find the remaining bugs in section 7. I reviewed and edited the work and am responsible for the final content.
-
-Anthropic. (2026). *Claude* (Sonnet 5.5 and Opus 5.5) [Large language model]. [https://claude.ai](https://claude.ai)
+I used Claude (Sonnet 5.5 and Opus 5.5), through Claude Code, as an assistant for the code, tests, write-ups and slides. It also helped me write this report and find the remaining bugs in section 7. I reviewed and edited the work and am responsible for the final content.
