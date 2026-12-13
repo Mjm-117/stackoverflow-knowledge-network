@@ -223,7 +223,7 @@ For teaching, this suggests StackOverflow is useful for a student who is stuck o
 
 ## 7. Buggy code
 
-I fixed the bugs I found while building the project. The ones below were found at the end, with Claude's help, by testing unusual inputs and re-reading the code. I left them unfixed so that the code still produces exactly the numbers in this report. For the labelling bugs, I measured how much a fix would change.
+The bugs I found while building the project have already been fixed. The ones below were found at the end, with Claude's help, by testing unusual inputs and re-reading the code. I left them unfixed so that the code still produces exactly the numbers in this report. For the labelling bugs, I measured how much a fix would change.
 
 | # | Where | What goes wrong | Effect | Fix |
 |---|---|---|---|---|
