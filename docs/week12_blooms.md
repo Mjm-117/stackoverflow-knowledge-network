@@ -126,7 +126,7 @@ Held-out confusion (rows = hand label, columns = rules):
 | Evaluating | | | | **7** | | 1 | |
 | Understanding | | 1 | 1 | 2 | | | 3 |
 
-**The verb rules agree with my hand labels about half the time, which is no better than always guessing the most common level.** That is an important finding in itself, and the errors have a clear pattern:
+**The verb rules agree with the hand labels about half the time, which is no better than always guessing the most common level.** That is an important finding in itself, and the errors have a clear pattern:
 
 - **Evaluating is reliable.** 7 of 8 hand-labelled Evaluating questions were caught, and 7 of the 10 questions predicted Evaluating were right. Bug reports have a recognisable form.
 - **Creating is over-assigned.** "How to make a chart", "create a table" or "build a script" use Creating verbs, but to a reader they ask for a routine application of a library (8 of the 22 hand-labelled Applying questions). The verb table was written for *learning objectives*, where "create" means producing something new. In a question, "create" is just an everyday word for "do".

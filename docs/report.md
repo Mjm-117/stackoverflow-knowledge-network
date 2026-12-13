@@ -16,7 +16,7 @@ StackOverflow is a website where programmers post questions and other people ans
 
 The first two use social network analysis, which studies who is connected to whom. The third uses text analysis based on Bloom's taxonomy, a standard way for educators to describe levels of thinking. The level of each question is then drawn onto the network.
 
-I found that these Python questions work more like a help desk than a class discussion. No two users helped each other, 98% of asker-answerer pairs interacted only once, and about half the questions were about applying a tool or fixing something broken. The level labels are approximate, since they matched my own hand labels only about half the time.
+I found that these Python questions work more like a help desk than a class discussion. No two users helped each other, 98% of asker-answerer pairs interacted only once, and about half the questions were about applying a tool or fixing something broken. The level labels are approximate, since they matched the hand labels only about half the time.
 
 ## 2. Ideas used in this report
 
@@ -185,7 +185,7 @@ Only 2% of users both asked and answered. Most people appear once, while the bus
 ![Figure 3. Number of questions at each Bloom's level.](../figures/blooms_distribution.png)
 
 - About half the questions were labelled Applying (25%) or Evaluating (26%). Three in four Evaluating questions are bug reports.
-- Only 14% were labelled Remembering or Understanding. People may be getting simple answers from search engines or AI assistants before they post, but my data can't confirm that.
+- Only 14% were labelled Remembering or Understanding. People may be getting simple answers from search engines or AI assistants before they post, but the data can't confirm that.
 - Evaluating questions average 1.34 answers, against 1.55 for Remembering. This may be because a bug often has only one fix.
 
 ### 5.4 Putting the levels on the network
@@ -201,7 +201,7 @@ The 35 arrows become 32 level arrows. The other three disappear because their qu
 
 ### 5.5 How far can the labels be trusted?
 
-| Agreement with my hand labels | Development (40) | Held-out (40) |
+| Agreement with the hand labels | Development (40) | Held-out (40) |
 |---|---|---|
 | Verb table only, without title cues | 10 (25%) | 10 (25%) |
 | **Full rules, with title cues** | **21 (52%)** | **19 (48%)** |
@@ -234,7 +234,7 @@ The bugs I found while building the project have already been fixed. The ones be
 | B5 | `fetch.py`, `main` | Questions are saved only after the last page. If the daily request limit runs out before then, they are all lost. Answers are saved as they arrive. | Lost progress | Save after every page |
 | B6 | `blooms.py`, `plot_by_level` | The panel titles in Figure 5 say "14 questions" but count arrows, so a question with several answerers is counted several times. Some names are also cut off at the panel edges. | Misleading titles in Figure 5 | Count different questions; widen the margins |
 
-**Fixing B1–B3 together would change 26 labels (1%).** No level would move by more than 12 questions, and agreement with my hand labels would stay at 21 and 19 out of 40. The conclusions would not change. B1–B5 each have a test.
+**Fixing B1–B3 together would change 26 labels (1%).** No level would move by more than 12 questions, and agreement with the hand labels would stay at 21 and 19 out of 40. The conclusions would not change. B1–B5 each have a test.
 
 ## 8. Limitations and future improvements
 
@@ -243,7 +243,7 @@ The bugs I found while building the project have already been fixed. The ones be
 - The data covers one language, under nine months, and only questions with an accepted answer. Learners whose questions were never solved are missing.
 - Comments are not included, although a lot of informal help happens there. Some two-way exchanges may therefore be hidden.
 - I chose the 20-user group for being well connected, so it does not represent typical users.
-- I labelled only 80 questions, and another reader might disagree with some of my labels.
+- I labelled only 80 questions, and another reader might disagree with some of the labels.
 
 **Future improvements**
 
@@ -256,7 +256,7 @@ The bugs I found while building the project have already been fixed. The ones be
 
 ## 9. Reflection
 
-Two of my first approaches didn't work. Drawing the 20 most active users gave a network with only 3 arrows, because the busiest answerers rarely answer each other. I switched to growing a group from the busiest user, which made a readable graph but over-represents well-connected people. For Bloom's, matching verbs alone labelled 53% of questions as Applying, mostly because of the word "using". After I excluded that word, verbs alone still matched only 25% of my hand labels, so I added the title cues.
+Two early approaches didn't work. Drawing the 20 most active users gave a network with only 3 arrows, because the busiest answerers rarely answer each other. I switched to growing a group from the busiest user, which made a readable graph but over-represents well-connected people. For Bloom's, matching verbs alone labelled 53% of questions as Applying, mostly because of the word "using". After I excluded that word, verbs alone still matched only 25% of the hand labels, so I added the title cues.
 
 I also had to rethink some concepts from class. I think of an "authority" as an expert, but in this network it is the person getting the help. Bloom's verbs were written for learning objectives, so "create" in a StackOverflow question often means something much more routine than it does in a course outline.
 
