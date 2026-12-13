@@ -96,7 +96,7 @@ None of these is fixed, so that the code still produces exactly the numbers in t
 
 ## Data and privacy
 
-- No keys or passwords are in this repository. `.env` (API key), `data/raw/` and `notes/` are git-ignored.
+- No keys or passwords are in this repository. `.env` (API key) and `data/raw/` (raw download) are git-ignored.
 - The data is public StackOverflow content from the official API, licensed [CC BY-SA](https://stackoverflow.com/help/licensing). It includes public display names and user IDs, which are needed to build the network. Each question's `link` column points to the original post and its authors.
 
 The Bloom's verbs (`data/blooms_verbs.csv`) come from the ACM CCECC [Bloom's for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) table.
