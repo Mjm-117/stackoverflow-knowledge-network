@@ -1,4 +1,4 @@
-"""Test cases for the pipeline. The IDs (TC1 ... B5) match docs/report.md.
+"""Test cases for the pipeline. The IDs (TC1 ... B5) match docs/report.pdf.
 
 TC1-TC7   small made-up inputs with a known right answer, one step at a time
 TC8-TC12  the real data set: do the saved CSVs agree with each other and with

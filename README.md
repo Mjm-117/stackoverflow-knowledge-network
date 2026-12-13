@@ -10,10 +10,10 @@ Build and analyze a knowledge network from StackOverflow, treating it as a massi
 |---|---|---|---|---|
 | 1. **Extract data** for one tag from the Stack Exchange API and save it to CSV | `src/fetch.py`, `src/clean.py` | `data/questions.csv`, `data/answers.csv` | TC1, TC2, TC7, TC8 | Done (bugs B4, B5) |
 | 2. **Directed graph** of users, answerer → asker. Node size = activity, edge thickness = questions answered, filtered to 20 users | `src/graph.py` | `data/edges.csv`, `data/top_nodes.csv`, `figures/user_graph.png` | TC3, TC9, TC10 | Done |
-| 3. **Centrality report**: in-degree, out-degree, hub and authority, with an explanation | `src/centrality.py` | `data/centrality.csv`, `figures/hits.png`, [report section 5.2](docs/report.md#52-which-users-stand-out) | TC5, TC10 | Done |
+| 3. **Centrality report**: in-degree, out-degree, hub and authority, with an explanation | `src/centrality.py` | `data/centrality.csv`, `figures/hits.png`, [report section 5.2](docs/report.pdf) | TC5, TC10 | Done |
 | 4. **Bloom's taxonomy**: a level for each question, and one edge per level between a pair of users | `src/blooms.py`, `data/blooms_verbs.csv` | `data/question_blooms.csv`, `data/blooms_edges.csv`, `figures/blooms_*.png` | TC4, TC6, TC11, TC12 | Done (bugs B1, B2, B3, B6) |
 
-The tests are in `tests/test_pipeline.py`, and [section 4 of the report](docs/report.md#4-test-cases-and-their-output) lists the input, expected output and result of each one. The hand labels used to check the Bloom's levels are in `data/blooms_spotcheck.csv`.
+The tests are in `tests/test_pipeline.py`, and [section 4 of the report](docs/report.pdf) lists the input, expected output and result of each one. The hand labels used to check the Bloom's levels are in `data/blooms_spotcheck.csv`.
 
 ## Progress
 
@@ -26,7 +26,7 @@ Full spec, design decisions and weekly plan: [docs/project_plan.md](docs/project
 | 10 | Directed user graph, ~20-node filter, drawing | done (`src/graph.py`, `figures/user_graph.png`) |
 | 11 | In/out-degree, hub and authority, interpretation | done (`src/centrality.py`, [docs/week11_centrality.md](docs/week11_centrality.md)) |
 | 12 | Bloom's classification and per-level graphs | done (`src/blooms.py`, [docs/week12_blooms.md](docs/week12_blooms.md)) |
-| 13 | Final write-up and presentation | done ([docs/report.md](docs/report.md), [PDF](docs/report.pdf), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
+| 13 | Final write-up and presentation | done ([docs/report.pdf](docs/report.pdf), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
 | 14 | Test cases, final checks and submission | done (`tests/`, [docs/report.pdf](docs/report.pdf)) |
 
 ## Structure
@@ -87,7 +87,7 @@ It works without an API key (300 requests a day, at most 2,500 questions). For a
 
 ## Known bugs
 
-None of these is fixed, so that the code still produces exactly the numbers in the report. B1–B5 each have a test in `tests/test_pipeline.py`. [Section 7 of the report](docs/report.md#7-buggy-code) explains them all, with their effects and fixes.
+None of these is fixed, so that the code still produces exactly the numbers in the report. B1–B5 each have a test in `tests/test_pipeline.py`. [Section 7 of the report](docs/report.pdf) explains them all, with their effects and fixes.
 
 | # | Where | Bug |
 |---|---|---|
@@ -107,4 +107,4 @@ The Bloom's verbs (`data/blooms_verbs.csv`) come from the ACM CCECC [Bloom's for
 
 ## Use of generative AI
 
-I used Claude (Sonnet 5.5 and Opus 5.5) as an assistant for the code, tests, write-ups, slides and report. See [section 11 of the report](docs/report.md#11-use-of-generative-ai) for details.
+I used Claude (Sonnet 5.5 and Opus 5.5) as an assistant for the code, tests, write-ups, slides and report. See [section 11 of the report](docs/report.pdf) for details.

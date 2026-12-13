@@ -1,4 +1,4 @@
-"""How much do the results depend on the settings? (section 6.2 of docs/report.md)
+"""How much do the results depend on the settings? (section 6.2 of docs/report.pdf)
 
 1. Rebuilds the filtered network with 10 to 50 users and prints the top hub
    and top authority each time.
