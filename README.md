@@ -100,3 +100,7 @@ None of these is fixed, so that the code still produces exactly the numbers in t
 - The data is public StackOverflow content from the official API, licensed [CC BY-SA](https://stackoverflow.com/help/licensing). It includes public display names and user IDs, which are needed to build the network. Each question's `link` column points to the original post and its authors.
 
 The Bloom's verbs (`data/blooms_verbs.csv`) come from the ACM CCECC [Bloom's for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) table.
+
+## Use of generative AI
+
+Claude (Anthropic, Sonnet 5.5 and Opus 5.5) was used as an assistant for the code, tests, write-ups, slides and report. See [section 11 of the report](docs/report.md#11-use-of-generative-ai) for details.

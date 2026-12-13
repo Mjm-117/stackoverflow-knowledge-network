@@ -223,7 +223,7 @@ For teaching, this suggests StackOverflow is useful for a student who is stuck o
 
 ## 7. Buggy code
 
-I looked for bugs by testing unusual inputs and re-reading the code. I left them unfixed so that the code still produces exactly the numbers in this report. For the labelling bugs, I measured how much a fix would change.
+I fixed the bugs I found while building the project. The ones below were found at the end, with Claude's help, by testing unusual inputs and re-reading the code. I left them unfixed so that the code still produces exactly the numbers in this report. For the labelling bugs, I measured how much a fix would change.
 
 | # | Where | What goes wrong | Effect | Fix |
 |---|---|---|---|---|
@@ -271,3 +271,9 @@ The [README](../README.md) explains how to install and run everything. The clean
 The repository contains no keys or passwords. The data is public StackOverflow content (CC BY-SA) from the official API. It includes public display names and user IDs, which are needed to build the network.
 
 More detail is in the weekly write-ups on [centrality](week11_centrality.md) and [Bloom's levels](week12_blooms.md). There is also a [presentation video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing).
+
+## 11. Use of generative AI
+
+I chose the project, labelled the 80 questions by hand, found the bugs that were fixed during development, and did parts of the other work myself. I used Claude, through Claude Code, as an assistant for the code, tests, project plan, write-ups and slides. It also helped me write this report and find the remaining bugs in section 7. I reviewed and edited the work and am responsible for the final content.
+
+Anthropic. (2026). *Claude* (Sonnet 5.5 and Opus 5.5) [Large language model]. [https://claude.ai](https://claude.ai)
