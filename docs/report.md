@@ -105,8 +105,6 @@ All four features in the original plan are complete. The [README](../README.md#p
 | TC8–TC12: the real results | The counts must match each other and this report exactly | [questions.csv](../data/questions.csv), [answers.csv](../data/answers.csv) and the results in [data/](../data) |
 | Bloom's labels | Accuracy against the hand labels, compared with always guessing the most common level (section 5.5) | [blooms_spotcheck.csv](../data/blooms_spotcheck.csv) |
 
-No model was trained in this project. The labels come from fixed rules, and the part-of-speech tagger is a ready-made one from the nltk library.
-
 | Test | Input | Expected output | Result |
 |---|---|---|---|
 | TC1 Strip formatting | A question containing bold text and a code block | Plain text, 1 code block counted | Pass |
