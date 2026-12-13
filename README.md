@@ -103,4 +103,4 @@ The Bloom's verbs (`data/blooms_verbs.csv`) come from the ACM CCECC [Bloom's for
 
 ## Use of generative AI
 
-Claude (Anthropic, Sonnet 5.5 and Opus 5.5) was used as an assistant for the code, tests, write-ups, slides and report. See [section 11 of the report](docs/report.md#11-use-of-generative-ai) for details.
+I used Claude (Sonnet 5.5 and Opus 5.5) as an assistant for the code, tests, write-ups, slides and report. See [section 11 of the report](docs/report.md#11-use-of-generative-ai) for details.

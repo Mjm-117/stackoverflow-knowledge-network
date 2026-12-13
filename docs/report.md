@@ -37,7 +37,7 @@ Hub and authority scores come from an algorithm called HITS, which calculates th
 
 ## 3. Steps in the project
 
-There is one Python script per step, and each reads the files written by the one before it.
+Steps 1–5 each have one Python script. Steps 3–5 all read the cleaned data from step 2.
 
 | Step | Script | Input | Output |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Finally, each arrow in the network is split into one arrow per level, with thick
 
 ### Step 6: Check the labels by hand
 
-I read 80 randomly chosen questions and labelled them by hand. The first 40 (the *development* sample) were used while writing the rules. I labelled the other 40 (the *held-out* sample) after the rules were finished, without looking at the script's answers.
+I read 80 randomly chosen questions and labelled them by hand. I used the first 40 (the *development* sample) while writing the rules. I labelled the other 40 (the *held-out* sample) after the rules were finished, without looking at the script's answers.
 
 ## 4. Test cases and their output
 
@@ -201,7 +201,7 @@ The 35 arrows become 32 level arrows. The other three disappear because their qu
 
 ### 5.5 How far can the labels be trusted?
 
-| Agreement with the hand labels | Development (40) | Held-out (40) |
+| Agreement with my hand labels | Development (40) | Held-out (40) |
 |---|---|---|
 | Verb table only, without title cues | 10 (25%) | 10 (25%) |
 | **Full rules, with title cues** | **21 (52%)** | **19 (48%)** |
@@ -210,7 +210,7 @@ The 35 arrows become 32 level arrows. The other three disappear because their qu
 The title cues roughly doubled the agreement, but the final rules still do no better than always guessing the most common level. On the held-out sample:
 
 - Evaluating worked well. The rules found 7 of the 8 Evaluating questions, because bug reports use recognisable wording.
-- Creating was over-used. 8 of the 22 questions labelled Applying by hand were called Creating. "How to make a chart" uses a Creating verb but asks for a routine use of a library.
+- Creating was over-used. I labelled 22 questions Applying, and the rules called 8 of them Creating. "How to make a chart" uses a Creating verb but asks for a routine use of a library.
 - Understanding was often missed (3 of 7 found), because people ask for explanations without using the word "explain".
 
 The Bloom's results are best read as a description of the words people use when asking.
@@ -234,7 +234,7 @@ The bugs I found while building the project have already been fixed. The ones be
 | B5 | `fetch.py`, `main` | Questions are saved only after the last page. If the daily request limit runs out before then, they are all lost. Answers are saved as they arrive. | Lost progress | Save after every page |
 | B6 | `blooms.py`, `plot_by_level` | The panel titles in Figure 5 say "14 questions" but count arrows, so a question with several answerers is counted several times. Some names are also cut off at the panel edges. | Misleading titles in Figure 5 | Count different questions; widen the margins |
 
-**Fixing B1–B3 together would change 26 labels (1%).** No level would move by more than 12 questions, and agreement with the hand labels would stay at 21 and 19 out of 40. The conclusions would not change. B1–B5 each have a test.
+**Fixing B1–B3 together would change 26 labels (1%).** No level would move by more than 12 questions, and agreement with my hand labels would stay at 21 and 19 out of 40. The conclusions would not change. B1–B5 each have a test.
 
 ## 8. Limitations and future improvements
 
@@ -242,7 +242,7 @@ The bugs I found while building the project have already been fixed. The ones be
 
 - The data covers one language, under nine months, and only questions with an accepted answer. Learners whose questions were never solved are missing.
 - Comments are not included, although a lot of informal help happens there. Some two-way exchanges may therefore be hidden.
-- The 20-user group was chosen for being well connected, so it does not represent typical users.
+- I chose the 20-user group for being well connected, so it does not represent typical users.
 - I labelled only 80 questions, and another reader might disagree with some of my labels.
 
 **Future improvements**
@@ -256,7 +256,7 @@ The bugs I found while building the project have already been fixed. The ones be
 
 ## 9. Reflection
 
-Two of my first approaches didn't work. Drawing the 20 most active users gave a network with only 3 arrows, because the busiest answerers rarely answer each other. I switched to growing a group from the busiest user, which made a readable graph but over-represents well-connected people. For Bloom's, matching verbs alone labelled 53% of questions as Applying, mostly because of the word "using". After I excluded that word, verbs alone still matched only 25% of the hand labels, so I added the title cues.
+Two of my first approaches didn't work. Drawing the 20 most active users gave a network with only 3 arrows, because the busiest answerers rarely answer each other. I switched to growing a group from the busiest user, which made a readable graph but over-represents well-connected people. For Bloom's, matching verbs alone labelled 53% of questions as Applying, mostly because of the word "using". After I excluded that word, verbs alone still matched only 25% of my hand labels, so I added the title cues.
 
 I also had to rethink some concepts from class. I think of an "authority" as an expert, but in this network it is the person getting the help. Bloom's verbs were written for learning objectives, so "create" in a StackOverflow question often means something much more routine than it does in a course outline.
 

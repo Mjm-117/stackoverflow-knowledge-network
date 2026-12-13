@@ -106,7 +106,7 @@ The differences are small. Two are worth noting:
 
 ## Spot check
 
-Classification was checked by hand on two random samples of 40 questions. One person (single rater) read each question's title and body and assigned the level it actually asks for.
+I checked the classification by hand on two random samples of 40 questions. I read each question's title and body and assigned the level it actually asks for.
 
 - The **development** sample was used while writing the rules, and the intent cues were added after reading it.
 - The **held-out** sample was drawn and labelled only after the rules were fixed, without looking at the predictions.
@@ -126,7 +126,7 @@ Held-out confusion (rows = hand label, columns = rules):
 | Evaluating | | | | **7** | | 1 | |
 | Understanding | | 1 | 1 | 2 | | | 3 |
 
-**The verb rules agree with a human reader about half the time, which is no better than always guessing the most common level.** That is an important finding in itself, and the errors have a clear pattern:
+**The verb rules agree with my hand labels about half the time, which is no better than always guessing the most common level.** That is an important finding in itself, and the errors have a clear pattern:
 
 - **Evaluating is reliable.** 7 of 8 hand-labelled Evaluating questions were caught, and 7 of the 10 questions predicted Evaluating were right. Bug reports have a recognisable form.
 - **Creating is over-assigned.** "How to make a chart", "create a table" or "build a script" use Creating verbs, but to a reader they ask for a routine application of a library (8 of the 22 hand-labelled Applying questions). The verb table was written for *learning objectives*, where "create" means producing something new. In a question, "create" is just an everyday word for "do".
@@ -136,7 +136,7 @@ So the Bloom's results above are best read as **"what verbs people use when aski
 
 ## Limitations
 
-- Single rater for the spot check, with 80 labelled questions. No inter-rater agreement was measured.
+- I was the only rater for the spot check, with 80 labelled questions. No inter-rater agreement was measured.
 - One level per question, although real questions often mix levels (e.g. "why does this fail and how do I fix it").
 - Intent cues are hand-written heuristics on top of the verb table, and the spec asks for the verb table. They are reported separately (`source = intent` in `data/question_blooms.csv`), so the pure verb-table result can be recovered.
 - Code blocks are removed before matching. Some questions are almost entirely code and end up Unclassified.
