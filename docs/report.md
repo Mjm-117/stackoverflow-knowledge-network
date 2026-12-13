@@ -16,7 +16,7 @@ StackOverflow is a website where programmers post questions and other people ans
 
 The first two use social network analysis, which studies who is connected to whom. The third uses text analysis based on Bloom's taxonomy, a standard way for educators to describe levels of thinking. The level of each question is then drawn onto the network.
 
-I found that these Python questions work more like a help desk than a class discussion. No two users helped each other, 98% of asker-answerer pairs interacted only once, and about half the questions were about applying a tool or fixing something broken. The level labels are approximate, since they matched a human reader only about half the time.
+I found that these Python questions work more like a help desk than a class discussion. No two users helped each other, 98% of asker-answerer pairs interacted only once, and about half the questions were about applying a tool or fixing something broken. The level labels are approximate, since they matched my own hand labels only about half the time.
 
 ## 2. Ideas used in this report
 
@@ -91,9 +91,9 @@ A word only counts when it is used as a verb. A tool called a part-of-speech tag
 
 Finally, each arrow in the network is split into one arrow per level, with thickness showing the number of questions at that level.
 
-### Step 6: Check the labels against a human reader
+### Step 6: Check the labels by hand
 
-One person read 80 randomly chosen questions and labelled them by hand. The first 40 (the *development* sample) were used while writing the rules. The other 40 (the *held-out* sample) were labelled after the rules were finished, without looking at the script's answers.
+I read 80 randomly chosen questions and labelled them by hand. The first 40 (the *development* sample) were used while writing the rules. I labelled the other 40 (the *held-out* sample) after the rules were finished, without looking at the script's answers.
 
 ## 4. Test cases and their output
 
@@ -243,7 +243,7 @@ The bugs I found while building the project have already been fixed. The ones be
 - The data covers one language, under nine months, and only questions with an accepted answer. Learners whose questions were never solved are missing.
 - Comments are not included, although a lot of informal help happens there. Some two-way exchanges may therefore be hidden.
 - The 20-user group was chosen for being well connected, so it does not represent typical users.
-- One person labelled only 80 questions, and another reader might disagree with some of the labels.
+- I labelled only 80 questions, and another reader might disagree with some of my labels.
 
 **Future improvements**
 
