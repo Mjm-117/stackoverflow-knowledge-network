@@ -20,7 +20,7 @@ I found that these Python questions work more like a help desk than a class disc
 
 ## 2. Ideas used in this report
 
-**Network terms.** A network (or graph) is a set of **nodes** joined by **edges**. Here, each node is a user. Each edge is an arrow from a user who answered to the user who asked. If Ana answers three of Ben's questions, there is one arrow from Ana to Ben with a **weight** of 3.
+**Nodes and edges.** Each node is a user. Each edge is an arrow from a user who answered to the user who asked. If Ana answers three of Ben's questions, there is one arrow from Ana to Ben with a **weight** of 3.
 
 **Centrality** measures how important a node is. I used four measures:
 
