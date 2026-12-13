@@ -23,31 +23,80 @@ Full spec, design decisions and weekly plan: [docs/project_plan.md](docs/project
 | 10 | Directed user graph, ~20-node filter, drawing | done (`src/graph.py`, `figures/user_graph.png`) |
 | 11 | In/out-degree, hub and authority, interpretation | done (`src/centrality.py`, [docs/week11_centrality.md](docs/week11_centrality.md)) |
 | 12 | Bloom's classification and per-level graphs | done (`src/blooms.py`, [docs/week12_blooms.md](docs/week12_blooms.md)) |
-| 13 | Final write-up and presentation | done ([docs/report.md](docs/report.md), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
+| 13 | Final write-up and presentation | done ([docs/report.md](docs/report.md), [PDF](docs/report.pdf), [presentation/](presentation/), [video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing)) |
 
 ## Structure
 
 ```
-data/       cleaned CSVs (raw API JSON in data/raw/, git-ignored)
-src/        fetch.py -> clean.py -> graph.py -> centrality.py -> blooms.py
-figures/    generated plots
-docs/       weekly write-ups
+data/          cleaned CSVs and results (raw API JSON goes in data/raw/, git-ignored)
+src/           fetch.py -> clean.py -> graph.py -> centrality.py -> blooms.py
+tests/         test cases, including one per known bug
+figures/       generated plots
+docs/          final report, project plan, weekly write-ups
+presentation/  slides
 ```
 
-## Setup
+## How to run the code
+
+You need git and Python 3.11 or newer (tested with 3.14). Run everything from the repository folder.
+
+**1. Get the code and install the packages**
 
 ```
+git clone https://github.com/Mjm-117/stackoverflow-knowledge-network.git
+cd stackoverflow-knowledge-network
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # macOS / Linux
 pip install -r requirements.txt
-cp .env.example .env   # optional: paste your Stack Exchange API key
-python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01 --max-questions 2500
-python src/clean.py              # raw JSON -> data/questions.csv, data/answers.csv
-python src/graph.py              # data/edges.csv, data/top_nodes.csv, figures/user_graph.png
-python src/centrality.py         # data/centrality.csv, figures/hits.png
-python src/blooms.py             # data/question_blooms.csv, data/blooms_edges.csv, figures/blooms_*.png
 ```
 
-`fetch.py` gets the newest questions in the date window that have an accepted answer (up to `--max-questions`), then their answers. Raw JSON is written to `data/raw/` (git-ignored). Answers are saved after every batch of 100 questions; if the daily quota runs out, re-run the same command to resume.
+**2. Run the analysis on the included data.** No API key or download of StackOverflow data is needed, because the cleaned CSVs are in `data/`.
 
-The current data set is 2,465 questions and 3,452 answers after cleaning (`[python]`, 11 Apr - 31 Dec 2025).
+```
+python src/graph.py         # data/edges.csv, data/top_nodes.csv, figures/user_graph.png
+python src/centrality.py    # data/centrality.csv, figures/hits.png
+python src/blooms.py        # data/question_blooms.csv, data/blooms_edges.csv, figures/blooms_*.png
+```
 
-Bloom's levels use the ACM CCECC [Bloom's for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) verb table (`data/blooms_verbs.csv`). `blooms.py` downloads nltk's POS tagger on first run.
+`graph.py` should print `full graph: 2920 users, 2906 edges` and `filtered: 20 users, 35 edges`. `blooms.py` downloads nltk's part-of-speech tagger (a few MB) the first time it runs.
+
+**3. Run the tests**
+
+```
+pip install pytest
+python -m pytest tests -v
+```
+
+Expected result: `17 passed, 5 xfailed`. The five "xfailed" tests are the known bugs below.
+
+**4. Optional: collect the data again**
+
+```
+python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01 --max-questions 2500
+python src/clean.py         # raw JSON -> data/questions.csv, data/answers.csv
+```
+
+This overwrites the included CSVs. The numbers will differ a little from the report, because questions and answers on StackOverflow keep changing. `fetch.py` gets the newest questions in the date window that have an accepted answer, then all their answers. If the daily request limit runs out while it is fetching answers, run the same command again to resume.
+
+It works without an API key (300 requests a day, at most 2,500 questions). For a higher limit, copy `.env.example` to `.env` and paste in a free [Stack Apps](https://stackapps.com/apps/oauth/register) key.
+
+## Known bugs
+
+None of these is fixed, so that the code still produces exactly the numbers in the report. B1–B5 each have a test in `tests/test_pipeline.py`. [Section 7 of the report](docs/report.md#7-buggy-code) explains them all, with their effects and fixes.
+
+| # | Where | Bug |
+|---|---|---|
+| B1 | `blooms.py`, `table_verbs` | "Using" is meant to be ignored but still counts as a verb when it is the first word |
+| B2 | `blooms.py`, `INTENT_CUES` | "Is it possible to ..." questions are labelled Evaluating |
+| B3 | `blooms.py`, `INTENT_CUES` | Title cues miss curly apostrophes ("doesn’t work") |
+| B4 | `fetch.py`, `get` | A read timeout stops the download instead of being retried |
+| B5 | `fetch.py`, `main` | Running out of quota while fetching *questions* loses the pages already fetched |
+| B6 | `blooms.py`, `plot_by_level` | Panel titles count arrows but say "questions", and some names are cut off |
+
+## Data and privacy
+
+- No keys or passwords are in this repository. `.env` (API key), `data/raw/` and `notes/` are git-ignored.
+- The data is public StackOverflow content from the official API, licensed [CC BY-SA](https://stackoverflow.com/help/licensing). It includes public display names and user IDs, which are needed to build the network. Each question's `link` column points to the original post and its authors.
+
+The Bloom's verbs (`data/blooms_verbs.csv`) come from the ACM CCECC [Bloom's for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) table.

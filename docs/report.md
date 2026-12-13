@@ -1,170 +1,273 @@
-# StackOverflow as a Classroom: A Knowledge Network of `[python]` Questions in 2025
+# StackOverflow as a Classroom: A Knowledge Network of Python Questions
 
-**Project option 4: StackOverflow Knowledge (1-person option).** Code, data and figures: [github.com/Mjm-117/stackoverflow-knowledge-network](https://github.com/Mjm-117/stackoverflow-knowledge-network).
+**Michael Montgomery · COSC 329 Learning Analytics · Final project report**
 
-## 1. Question
+Project option 4, StackOverflow Knowledge (1-person option)
 
-StackOverflow can be seen as a huge, open classroom: people who are stuck post questions, and others teach them by answering. This project asks three questions about that classroom for the `[python]` tag:
+Code, data and figures: [github.com/Mjm-117/stackoverflow-knowledge-network](https://github.com/Mjm-117/stackoverflow-knowledge-network)
 
-1. **Who teaches whom?** What does the network of answerers and askers look like?
-2. **Who matters in it?** What do in-degree, out-degree, hub and authority scores say about individual users?
-3. **What kind of thinking is being asked for?** At which level of Bloom's taxonomy do the questions sit, and how do those levels spread over the network?
+## 1. Project overview
 
-## 2. Data
+StackOverflow is a website where programmers post questions and other people answer them. This project treats it as a large open classroom, where askers are learners and answerers are teachers. I collected 2,465 questions about Python and their 3,452 answers to look at three things:
 
-| | |
-|---|---|
-| Source | Official Stack Exchange API v2.3 (`/search/advanced`, `/questions/{ids}/answers`) |
-| Tag | `[python]` (the most common language in university intro courses) |
-| Window | Questions created 11 April to 31 December 2025 that have an accepted answer |
-| Fetched | 2,500 questions and all of their answers (`src/fetch.py`; resumable, so a run that hits the daily request limit continues where it stopped) |
-| After cleaning | **2,465 questions, 3,452 answers** (`src/clean.py`), created 11 Apr – 31 Dec 2025 |
+1. Who teaches whom?
+2. Which users stand out as teachers or learners?
+3. What level of thinking do the questions ask for?
 
-Cleaning removes HTML and code blocks from the text (the code blocks are counted but contain no Bloom's verbs), drops posts by deleted accounts, and drops questions left with no answers. The results are `data/questions.csv` and `data/answers.csv`.
+The first two use social network analysis, which studies who is connected to whom. The third uses text analysis based on Bloom's taxonomy, a standard way for educators to describe levels of thinking. The level of each question is then drawn onto the network.
 
-**Why recent questions with an accepted answer:** all-time top-voted questions are mostly from 2008–2012 and rarely share users, while a recent window gives far more repeat asker-answerer pairs. An accepted answer guarantees that the question has at least one answer to form an edge.
+I found that these Python questions work more like a help desk than a class discussion. No two users helped each other, 98% of asker-answerer pairs interacted only once, and about half the questions were about applying a tool or fixing something broken. The level labels are approximate, since they matched a human reader only about half the time.
 
-## 3. Method
+## 2. Ideas used in this report
 
-### 3.1 The user graph (`src/graph.py`)
+**Network terms.** A network (or graph) is a set of **nodes** joined by **edges**. Here, each node is a user. Each edge is an arrow from a user who answered to the user who asked. If Ana answers three of Ben's questions, there is one arrow from Ana to Ben with a **weight** of 3.
 
-- **Nodes** are users.
-- An **edge u → v** means *u answered a question asked by v* (answerer → asker, as the spec says).
-- **Edge weight** is the number of v's questions that u answered. Self-answers are excluded.
-- **Node size** is questions asked + answers given.
+**Centrality** measures how important a node is. I used four measures:
 
-**Filtering to ~20 nodes.** A plain "top 20 most active users" filter returns 20 answerers with only 3 edges between them, because the most active answerers rarely answer each other. Instead, the subgraph is grown greedily from the busiest user, always adding the neighbour with the most links into the current group. This keeps the densest connected corner of the network: 6 regular answerers and the 14 askers they share, with 35 edges.
-
-### 3.2 Centrality (`src/centrality.py`)
-
-For each of the 20 nodes: in-degree, out-degree (counting distinct users, plus weighted versions counting questions), and weighted HITS hub and authority scores, normalised to sum to 1. Each node's rank in the full graph of 2,920 users is reported too, because the 20-node selection affects the HITS values.
-
-### 3.3 Bloom's taxonomy (`src/blooms.py`)
-
-Each question gets one Bloom's level, using the ACM CCECC **Bloom's for Computing** verb table (142 verbs over six levels: Remembering, Understanding, Applying, Analyzing, Evaluating, Creating). The rules, in order:
-
-1. **Intent cues in the title** map questions that never name a verb to the table verb they imply: error / crash / doesn't work → *debug* (Evaluating); why → *explain* (Understanding); best way / should I → *judge* (Evaluating); difference / vs → *distinguish* (Analyzing).
-2. Otherwise, the **highest level among table verbs in the title**.
-3. Otherwise, the **most common level among table verbs in the body** (ties go to the higher level).
-4. Otherwise, **Unclassified**.
-
-A word counts as a verb only when the part-of-speech tagger tags it as one, so *list*, *map* or *model* used as Python nouns are ignored. Past-tense verbs ("I created …"), error phrases ("not found") and "using X" are also skipped, because they describe the asker's situation, not their request.
-
-**Bloom's graph.** Each answerer → asker edge is split into one edge per Bloom's level, with width equal to the number of questions at that level. It is drawn combined and as one panel per level.
-
-**Validation.** Two random samples of 40 questions were labelled by hand: one used to develop the rules, and one held out and labelled blind after the rules were fixed.
-
-## 4. Results
-
-### 4.1 The network is a one-way lecture hall, not a seminar
-
-| Full graph | |
-|---|---|
-| Users | 2,920 (1,789 only ask, 1,076 only answer, 55 do both) |
-| Distinct answerer → asker pairs | 2,906 |
-| Pairs with more than one interaction | 59 (2%) |
-| Reciprocal pairs (A helped B *and* B helped A) | **0** |
-| Share of answers given by the top answerer / top 20 answerers | 5% / 23% |
-| Answerers who answered only once | 769 of 1,131 (68%) |
-
-![User graph](../figures/user_graph.png)
-
-Most askers appear once, get help and leave. A small group of regulars carries a large share of the teaching. Nobody helps someone who has helped them, so help only flows from experts to newcomers.
-
-### 4.2 Centrality: teachers, learners and a few bridges
-
-![HITS](../figures/hits.png)
-
-| User | Role | In | Out | In-degree centrality | Out-degree centrality | Hub | Authority | Full hub rank | Full auth. rank |
-|---|---|---|---|---|---|---|---|---|---|
-| mozway | answerer | 0 | 9 | 0 | 0.474 | **0.271** | 0 | 21 | – |
-| chrslg | answerer | 0 | 6 | 0 | 0.316 | 0.182 | 0 | 6 | – |
-| Aadvik | both | 2 | 7 | 0.105 | 0.368 | 0.180 | 0.073 | 17 | **7** |
-| furas | answerer | 0 | 7 | 0 | 0.368 | 0.167 | 0 | **1** | – |
-| jackal | both | 1 | 3 | 0.053 | 0.158 | 0.123 | 0.075 | **2** | 237 |
-| PaulS | answerer | 0 | 3 | 0 | 0.158 | 0.077 | 0 | 36 | – |
-| Lucas P | asker | 4 | 0 | 0.211 | 0 | 0 | **0.098** | – | 166 |
-| Despicable me | asker | 3 | 0 | 0.158 | 0 | 0 | 0.085 | – | 16 |
-| Rapid1898 | asker | 2 | 0 | 0.105 | 0 | 0 | 0.074 | – | **5** |
-| *(11 more askers, authority 0.042–0.062)* | | | | | | |  |  | |
-
-The full 20-row table is in [docs/week11_centrality.md](week11_centrality.md) and `data/centrality.csv`.
-
-Because edges point answerer → asker:
-
-- **Out-degree** is how many people a user teaches, and **in-degree** is how many people teach them. **Degree centrality** divides these by n − 1 = 19: mozway is linked to 47% of the other users as a teacher, Lucas P to 21% as a learner.
-- A **hub** answers people who are also answered by other strong hubs: an expert working on the "busy" questions.
-- An **authority** is an asker whose questions draw strong hubs. It does **not** mean an expert, which is the reverse of how "authority" reads on the web.
-
-Findings:
-
-1. **The roles barely overlap.** 18 of 20 users score on only one of hub or authority. Fourteen have out-degree 0, and four of the six regulars have in-degree 0.
-2. **Degree measures volume; HITS measures where it lands.** furas answers by far the most people (143 distinct askers, about 5% of all answers) and is hub #1 in the full graph, yet mozway leads the 20-node view. mozway answers the same askers as the other regulars, while most of furas's askers get no other answer.
-3. **Aadvik and jackal are the bridges.** They are the only users who both ask and answer, the students who have started to teach. jackal is full-graph hub #2, and Aadvik is authority #7.
-4. **Authority rewards variety, not volume.** Lucas P tops the subgraph because four *different* regulars answered them. Rapid1898 has as many answers, but three come from one person (jackal).
-
-### 4.3 Bloom's levels: an applied, debugging-heavy classroom
-
-![Bloom's distribution](../figures/blooms_distribution.png)
-
-| Remembering | Understanding | Applying | Analyzing | Evaluating | Creating | Unclassified |
-|---|---|---|---|---|---|---|
-| 168 (7%) | 175 (7%) | 626 (25%) | 123 (5%) | 644 (26%) | 416 (17%) | 313 (13%) |
-
-- **Half of the questions are Applying or Evaluating.** Three quarters of the Evaluating ones are bug reports. Pure recall and comprehension questions (14%) are rare, because search engines, documentation and LLMs answer those before anyone posts, and StackOverflow closes "too basic" duplicates.
-- **Askers of higher-level questions are newer users.** The median asker reputation is about 130 for Analyzing, Evaluating and Creating, against 170–190 for the lower levels. Newcomers bring their own broken or half-built projects.
-- **Debugging questions get the fewest answers** (1.34 per question, against 1.55 for Remembering): a bug usually has one fix, while a "find X" question has several valid answers.
-
-![Bloom's graph](../figures/blooms_combined.png)
-
-![Bloom's graph by level](../figures/blooms_by_level.png)
-
-- On the 20 users, the 35 edges become **32 level edges**; 3 drop out because their questions are Unclassified. Since 33 of the 35 original edges have weight 1, no pair splits into several classified levels, so the combined drawing stays readable. The per-level panels show where each level sits.
-- **Creating dominates the dense core:** 14 of 32 edges (44%), against 17% of questions overall. Open-ended "how do I build X" questions are the ones that draw several regulars.
-- Across the full graph, only **24 of 2,524 pairs** span more than one level. Tutoring relationships that climb the taxonomy, from "what is" to "how do I build", essentially never happen between the same two people.
-- **The regulars are generalists as a group.** The top 20 answerers' answers split across the levels like everyone else's. Individuals do lean: Nick ODell is a debugger (45% Evaluating), jqurious and André take Applying questions, and mozway, PaulS and chrslg lean towards Creating. furas covers every level, which helps explain furas's reach.
-
-### 4.4 How far to trust the Bloom's labels
-
-| Sample | Agreement with hand labels | Majority-class baseline |
+| Measure | How it is calculated | What it means here |
 |---|---|---|
-| Development (40) | 52% | 48% |
-| Held-out (40, labelled blind) | 48% | 55% |
+| Out-degree centrality | Share of the other users this user answered | How widely someone teaches |
+| In-degree centrality | Share of the other users who answered this user | How many different people teach someone |
+| Hub score | High if you answer people who have high authority scores | A helper who is well connected to the busy askers |
+| Authority score | High if you are answered by people who have high hub scores | An asker who is helped by the well-connected helpers |
 
-The rule-based classifier agrees with a human reader about half the time, which is **no better than always guessing "Applying"**. The errors have a clear pattern:
+Hub and authority scores come from an algorithm called HITS, which calculates the two together. The arrows point at the person who asked, so a high authority score here means a well-helped learner and not an expert.
 
-- **Evaluating is reliable** (7/8 caught, 7/10 precise). Bug reports have a recognisable form.
-- **Creating is over-assigned.** "How to make a chart" and "create a table" use Creating verbs but ask for routine Applying. The verb table was written for *learning objectives*, where "create" means producing something new. In everyday questions it just means "do".
-- **Understanding is under-detected.** People ask for explanations without saying "explain".
+**Bloom's taxonomy** orders thinking into six levels, from lowest to highest: Remembering, Understanding, Applying, Analyzing, Evaluating and Creating. Each level has typical verbs. For example, *define* belongs to Remembering and *debug* to Evaluating. I used the 142-verb [Bloom's for Computing](https://ccecc.acm.org/assessment/blooms-for-computing) table from the ACM CCECC, because it includes computing verbs such as *debug*, *install* and *compile*.
 
-So the Bloom's results describe **the verbs people use when asking** more than the cognitive level each question truly demands. The Evaluating results are solid. The Creating share is probably inflated at the expense of Applying.
+## 3. Steps in the project
 
-## 5. Discussion: what kind of classroom is this?
+There is one Python script per step, and each reads the files written by the one before it.
 
-Combining the network and the text gives a consistent picture. StackOverflow's `[python]` tag in 2025 behaves like a **large help desk staffed by a few dozen volunteer tutors**, not like a classroom where peers learn from each other:
+| Step | Script | Input | Output |
+|---|---|---|---|
+| 1. Collect | `fetch.py` | Stack Exchange API | Raw JSON files |
+| 2. Clean | `clean.py` | Raw JSON | `questions.csv`, `answers.csv` |
+| 3. Build and filter the network | `graph.py` | The two CSVs | `edges.csv`, `top_nodes.csv`, Figure 1 |
+| 4. Measure centrality | `centrality.py` | The two CSVs | `centrality.csv`, Figure 2 |
+| 5. Label questions and redraw | `blooms.py` | The two CSVs and the verb table | `question_blooms.csv`, `blooms_edges.csv`, Figures 3–5 |
 
-- Knowledge flows one way (no reciprocal pairs), from a few hubs to many one-time askers.
-- The askers are mostly newcomers with concrete applied or debugging problems. The low-level "what is X" questions that dominate a real first-year course are largely absent; they get answered elsewhere.
-- Relationships do not deepen: 98% of pairs interact once, and almost none span more than one Bloom's level.
-- The few "bridge" users who both ask and answer (Aadvik, jackal) are the clearest evidence of learning over time: students turning into teachers.
+### Step 1: Collect the questions and answers
 
-For instructors, this suggests StackOverflow is a good resource for students at the *Applying/Evaluating* stage ("my code doesn't work"). It is a poor model of the dialogue-based, multi-level learning a course aims for.
+StackOverflow provides an official API, a service that lets a program request its public data. I asked for questions tagged `python`, posted in 2025, that have an *accepted* answer, meaning one the asker marked as solving the problem. This guarantees that every question has at least one answer to form an edge.
 
-## 6. Limitations
+The script takes the newest questions first and stops at 2,500. That limit was reached at 11 April, so **the data covers 11 April to 31 December 2025**, not the full year. The script then downloads all the answers to those questions (3,522).
 
-- **Scope.** One tag, April to December 2025, and only questions with an accepted answer. Unanswered questions, and the struggling askers behind them, are missing. Comments, where much informal help happens, are not counted.
-- **Subgraph.** The 20-node selection shapes the HITS values, so full-graph ranks are reported alongside.
-- **Bloom's labels.** One level per question; verb matching plus hand-written intent cues; held-out agreement of 48% from a single rater on 80 questions; 13% Unclassified.
+I chose recent questions over the most popular ones of all time. The popular ones are mostly from 2008–2012 and rarely share users, which makes a poor network.
 
-## 7. Reproduce
+### Step 2: Clean the data
+
+The script removes web formatting and blocks of code, since code contains no useful Bloom's verbs. It drops posts from deleted accounts, because they have no user to place in the network, and then drops any question left without an answer.
+
+| | Downloaded | After cleaning | Dropped |
+|---|---|---|---|
+| Questions | 2,500 | **2,465** | 35 |
+| Answers | 3,522 | **3,452** | 70 |
+
+### Step 3: Build the network and filter it to 20 users
+
+Each user becomes a node, and each "answered a question by" relationship becomes an arrow. People who answer their own question are not connected to themselves, which removes 479 of the 3,452 answers from the edges. In the drawing, a bigger node means more questions and answers, and a thicker arrow means more questions answered between that pair.
+
+The full network has 2,920 users, far too many to draw. The obvious filter is to keep the 20 most active users, but that leaves only 3 arrows, because the busiest answerers rarely answer each other. Instead, I started from the busiest user and repeatedly added the neighbour with the most links to the group so far. This gives 20 connected users and 35 arrows.
+
+### Step 4: Measure centrality
+
+The script calculates the four measures from section 2 for the 20 users. It also ranks each of them by hub and authority score in the full network, because choosing only 20 users affects the scores.
+
+### Step 5: Label each question with a Bloom's level
+
+Each question gets one level. The script tries these rules in order and stops at the first that works:
+
+| Order | Rule | Example | Questions decided |
+|---|---|---|---|
+| 1 | **Title cue.** The title's wording implies a verb: error → *debug*, why → *explain*, best way → *judge*, difference → *distinguish* | "Micromamba crashes with null pointer…" → *debug* → Evaluating | 707 (29%) |
+| 2 | **Title verbs.** Take the highest level among the table verbs in the title | "How to find and compare two files" → Analyzing | 478 (19%) |
+| 3 | **Body verbs.** Take the most common level among the table verbs in the text | "I want to install the package" → Applying | 967 (39%) |
+| 4 | **No match.** Leave the question Unclassified | | 313 (13%) |
+
+Rule 1 is there because many questions describe a symptom without naming a skill. Each cue points to a verb in the table.
+
+A word only counts when it is used as a verb. A tool called a part-of-speech tagger checks this, so *list* and *map* are ignored when they are Python nouns. Past-tense verbs are skipped in most cases too, because "I created a list" describes what the asker already did.
+
+Finally, each arrow in the network is split into one arrow per level, with thickness showing the number of questions at that level.
+
+### Step 6: Check the labels against a human reader
+
+One person read 80 randomly chosen questions and labelled them by hand. The first 40 (the *development* sample) were used while writing the rules. The other 40 (the *held-out* sample) were labelled after the rules were finished, without looking at the script's answers.
+
+## 4. Test cases and their output
+
+I tested the code in two ways. TC1–TC7 use small made-up inputs where the right answer is known. TC8–TC12 check that the real results are consistent and match this report. All of them are in `tests/test_pipeline.py`.
+
+| Test | Input | Expected output | Result |
+|---|---|---|---|
+| TC1 Strip formatting | A question containing bold text and a code block | Plain text, 1 code block counted | Pass |
+| TC2 Drop unusable posts | 3 questions: one valid, one by a deleted asker, one answered only by a deleted user | Only the valid question is kept | Pass |
+| TC3 Arrow direction and weight | User 1 answers two questions by user 2, who also answers their own | One arrow, 1 → 2, weight 2 | Pass |
+| TC4 Example from the assignment | A answers 10 of B's questions: 3 Remembering, 2 Analyzing, 5 Evaluating | One arrow of weight 10, which splits into three of weight 3, 2 and 5 | Pass |
+| TC5 Centrality | User 1 teaches users 2, 3 and 4; user 5 teaches only user 4 | User 1 is top hub (out-degree centrality 0.75); user 4 is top authority (in-degree centrality 0.50) | Pass |
+| TC6 Bloom's rules | Six questions covering each rule in step 5 | Evaluating, Understanding, Analyzing, Analyzing, Applying, Unclassified | Pass (6 of 6) |
+| TC7 Interrupted download | A lost connection, then a half-finished download | Retries, then requests only the missing question | Pass |
+| TC8 Clean data | The real CSVs | 2,465 questions and 3,452 answers, no duplicates, no missing users | Pass |
+| TC9 Full network | The real CSVs | 2,920 users, 2,906 arrows, 0 mutual pairs, 59 repeat pairs | Pass |
+| TC10 Filtered network | The real CSVs | 20 connected users, 35 arrows; top hub mozway, top authority Lucas P | Pass |
+| TC11 Bloom's network | The real CSVs | Per-level arrows plus unclassified answers add up to the original network; 32 level arrows among the 20 users | Pass |
+| TC12 Label check is reproducible | The 80 hand labels | The same match counts as section 5.5: 21 of 40 (development) and 19 of 40 (held-out) | Pass |
+
+A pass on TC12 means the counts match this report, not that the labels are accurate. Section 5.5 covers their accuracy.
+
+TC6 counts as six separate tests, so the program reports:
 
 ```
-pip install -r requirements.txt
-python src/fetch.py --tag python --from-date 2025-01-01 --to-date 2026-01-01 --max-questions 2500
-python src/clean.py
-python src/graph.py
-python src/centrality.py
-python src/blooms.py
+======================== 17 passed, 5 xfailed ========================
 ```
 
-The weekly write-ups give more detail: [week 11 (centrality)](week11_centrality.md) and [week 12 (Bloom's)](week12_blooms.md).
+The five "xfailed" (expected failure) tests are the known bugs in section 7.
+
+I also re-ran steps 2–5 from the raw download in a fresh installation. All the CSV files and all five figures came out identical to the ones in the repository.
+
+## 5. Results and interpretation
+
+### 5.1 Who teaches whom?
+
+| Full network | |
+|---|---|
+| Users | 2,920 |
+| Only asked / only answered others / did both | 1,789 / 1,076 / 55 |
+| Asker-answerer pairs | 2,906 |
+| Pairs that interacted more than once | 59 (2%) |
+| Pairs who helped **each other** | **0** |
+| Answers given by the busiest answerer / the busiest 20 | 5% / 23% |
+| Answerers who helped only once | 769 of 1,131 (68%) |
+
+*Shares of answers leave out people answering their own questions.*
+
+![Figure 1. The 20-user network. Blue users only answer, orange users only get answered, green users do both.](../figures/user_graph.png)
+
+Only 2% of users both asked and answered. Most people appear once, while the busiest 20 answerers gave almost a quarter of the answers. In a class discussion I would expect people to swap roles and talk to each other more than once, and that rarely happens here.
+
+### 5.2 Which users stand out?
+
+![Figure 2. Hub and authority scores for the 20 users.](../figures/hits.png)
+
+| User | In-degree centrality | Out-degree centrality | Hub | Authority | Hub rank, full network | Authority rank, full network |
+|---|---|---|---|---|---|---|
+| mozway | 0 | **0.474** | **0.271** | 0 | 21 | – |
+| chrslg | 0 | 0.316 | 0.182 | 0 | 6 | – |
+| Aadvik | 0.105 | 0.368 | 0.180 | 0.073 | 17 | 7 |
+| furas | 0 | 0.368 | 0.167 | 0 | **1** | – |
+| jackal | 0.053 | 0.158 | 0.123 | 0.075 | 2 | 237 |
+| PaulS | 0 | 0.158 | 0.077 | 0 | 36 | – |
+| Lucas P | **0.211** | 0 | 0 | **0.098** | – | 166 |
+| Despicable me | 0.158 | 0 | 0 | 0.085 | – | 16 |
+| Rapid1898 | 0.105 | 0 | 0 | 0.074 | – | 5 |
+| Arafat R. | 0.105 | 0 | 0 | 0.062 | – | 235 |
+| Matta | 0.105 | 0 | 0 | 0.062 | – | 232 |
+| orange | 0.105 | 0 | 0 | 0.062 | – | 282 |
+| Giampaolo Levorato | 0.105 | 0 | 0 | 0.062 | – | 284 |
+| Jessica | 0.105 | 0 | 0 | 0.062 | – | 157 |
+| learner | 0.158 | 0 | 0 | 0.051 | – | 11 |
+| AL-zami | 0.105 | 0 | 0 | 0.048 | – | 18 |
+| SpinningCubes | 0.105 | 0 | 0 | 0.048 | – | 23 |
+| lane-h-rogers | 0.105 | 0 | 0 | 0.048 | – | 323 |
+| Daniel Louw | 0.105 | 0 | 0 | 0.048 | – | 34 |
+| So Few Against So Many | 0.105 | 0 | 0 | 0.042 | – | 161 |
+
+*A dash means the score is zero, so the rank has no meaning.*
+
+- 18 of the 20 users have either a hub score or an authority score, but not both. Teachers and learners are mostly separate groups.
+- Aadvik and jackal are the only two who both ask and answer. In a class, they would be the students who have started helping others.
+- furas answered the most people (143) and is the top hub in the full network, but 82 of those people got no answer from anyone else, so they don't appear in a group built around shared askers. mozway answered 45 people, and only 7 had no other helper, so mozway ranks first within the 20.
+- Lucas P and Rapid1898 each received four answers within the group. Lucas P scores higher because the answers came from four people, while three of Rapid1898's came from jackal.
+
+### 5.3 What level of thinking?
+
+![Figure 3. Number of questions at each Bloom's level.](../figures/blooms_distribution.png)
+
+- About half the questions were labelled Applying (25%) or Evaluating (26%). Three in four Evaluating questions are bug reports.
+- Only 14% were labelled Remembering or Understanding. People may be getting simple answers from search engines or AI assistants before they post, but my data can't confirm that.
+- Evaluating questions average 1.34 answers, against 1.55 for Remembering. This may be because a bug often has only one fix.
+
+### 5.4 Putting the levels on the network
+
+![Figure 4. The Bloom's network, with one arrow per level between each pair.](../figures/blooms_combined.png)
+
+![Figure 5. The same network split into one panel per level.](../figures/blooms_by_level.png)
+
+The 35 arrows become 32 level arrows. The other three disappear because their questions are Unclassified.
+
+- In the full network, only 24 of 2,524 pairs cover more than one level, mainly because most pairs interact only once.
+- Creating makes up 14 of the 32 arrows (44%), against 17% of all questions. This is weak evidence, because a question answered by four people produces four arrows. The 14 arrows come from only 7 different questions, and some of those, such as "How to fill values in a Dataframe depending on values around it", could be called Applying.
+
+### 5.5 How far can the labels be trusted?
+
+| Agreement with the hand labels | Development (40) | Held-out (40) |
+|---|---|---|
+| Verb table only, without title cues | 10 (25%) | 10 (25%) |
+| **Full rules, with title cues** | **21 (52%)** | **19 (48%)** |
+| Always guessing "Applying" | 19 (48%) | 22 (55%) |
+
+The title cues roughly doubled the agreement, but the final rules still do no better than always guessing the most common level. On the held-out sample:
+
+- Evaluating worked well. The rules found 7 of the 8 Evaluating questions, because bug reports use recognisable wording.
+- Creating was over-used. 8 of the 22 questions labelled Applying by hand were called Creating. "How to make a chart" uses a Creating verb but asks for a routine use of a library.
+- Understanding was often missed (3 of 7 found), because people ask for explanations without using the word "explain".
+
+The Bloom's results are best read as a description of the words people use when asking.
+
+## 6. Discussion: what kind of classroom is this?
+
+The network shows brief, one-way contacts, and the text shows mostly practical problems. Both fit a help desk, where someone arrives with a problem, gets it solved and leaves.
+
+For teaching, this suggests StackOverflow is useful for a student who is stuck on something specific, but it doesn't replace class discussion, where the same people return to a topic and build on it. The 55 users who both ask and answer come closest to that. An instructor building a learning community could look for students like them.
+
+## 7. Buggy code
+
+I looked for bugs by testing unusual inputs and re-reading the code. I left them unfixed so that the code still produces exactly the numbers in this report. For the labelling bugs, I measured how much a fix would change.
+
+| # | Where | What goes wrong | Effect | Fix |
+|---|---|---|---|---|
+| B1 | `blooms.py`, `table_verbs` | The script is meant to ignore "using", but a separate rule always counts the first word of a title or body. "Using a column value to **find**…" is labelled Applying instead of Remembering. | 16 of 2,465 labels | Apply the "using" check to the first word too |
+| B2 | `blooms.py`, `INTENT_CUES` | "Is it possible to change the font…" is treated as a judgement and labelled Evaluating. It is really a "how do I" question. | 10 labels | Remove "possible" from that cue |
+| B3 | `blooms.py`, `INTENT_CUES` | Cues such as "doesn't work" only match a straight apostrophe, not a curly one (’). | 0 labels here, but could affect new data | Convert curly apostrophes first |
+| B4 | `fetch.py`, `get` | The download retries after a lost connection, but stops with an error if the server is too slow to reply. | Download has to be restarted | Retry on timeouts as well |
+| B5 | `fetch.py`, `main` | Questions are saved only after the last page. If the daily request limit runs out before then, they are all lost. Answers are saved as they arrive. | Lost progress | Save after every page |
+| B6 | `blooms.py`, `plot_by_level` | The panel titles in Figure 5 say "14 questions" but count arrows, so a question with several answerers is counted several times. Some names are also cut off at the panel edges. | Misleading titles in Figure 5 | Count different questions; widen the margins |
+
+**Fixing B1–B3 together would change 26 labels (1%).** No level would move by more than 12 questions, and agreement with the hand labels would stay at 21 and 19 out of 40. The conclusions would not change. B1–B5 each have a test.
+
+## 8. Limitations and future improvements
+
+**Limitations**
+
+- The data covers one language, under nine months, and only questions with an accepted answer. Learners whose questions were never solved are missing.
+- Comments are not included, although a lot of informal help happens there. Some two-way exchanges may therefore be hidden.
+- The 20-user group was chosen for being well connected, so it does not represent typical users.
+- One person labelled only 80 questions, and another reader might disagree with some of the labels.
+
+**Future improvements**
+
+1. Fix the bugs in section 7 and re-run everything.
+2. Have two people label about 300 questions and measure how often they agree.
+3. Replace the verb rules with a trained text classifier or a language model, and check that it beats the 55% from always guessing "Applying".
+4. Include comments and unanswered questions, to see whether two-way discussion happens there and who gets no help.
+5. Follow users like Aadvik and jackal over time, to see whether they ask less and answer more.
+6. Compare other tags, such as `java`, to see whether the pattern is specific to Python.
+
+## 9. Reflection
+
+Two of my first approaches didn't work. Drawing the 20 most active users gave a network with only 3 arrows, because the busiest answerers rarely answer each other. I switched to growing a group from the busiest user, which made a readable graph but over-represents well-connected people. For Bloom's, matching verbs alone labelled 53% of questions as Applying, mostly because of the word "using". After I excluded that word, verbs alone still matched only 25% of the hand labels, so I added the title cues.
+
+I also had to rethink some concepts from class. I think of an "authority" as an expert, but in this network it is the person getting the help. Bloom's verbs were written for learning objectives, so "create" in a StackOverflow question often means something much more routine than it does in a course outline.
+
+The hand-labelled sample was the most useful check I did. The Bloom's chart looks reasonable by itself, and I would have trusted it too much without knowing that about half the labels are wrong. Next time I would label a sample before writing any rules.
+
+The project also can't show whether anyone learned. An accepted answer means the problem was solved, but the asker may not understand why. Following the same users over time would be a better way to study that.
+
+## 10. Running the code, and privacy
+
+The [README](../README.md) explains how to install and run everything. The cleaned data is included, so steps 3–5 run without an API key.
+
+The repository contains no keys or passwords. The data is public StackOverflow content (CC BY-SA) from the official API. It includes public display names and user IDs, which are needed to build the network.
+
+More detail is in the weekly write-ups on [centrality](week11_centrality.md) and [Bloom's levels](week12_blooms.md). There is also a [presentation video](https://drive.google.com/file/d/1LfVJCKWACxNs_4oscfynylp7uPeJIh3t/view?usp=sharing).

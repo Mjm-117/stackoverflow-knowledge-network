@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 data/raw/
 notes/
+.pytest_cache/

@@ -66,7 +66,7 @@ Each edge from the week 10 graph is split into one edge per Bloom's level, with 
 - On the 20 users, the 35 original edges become **32 level edges**. Three edges disappear because their only questions are Unclassified.
 - **The combined drawing is not cluttered.** 33 of the 35 original edges have weight 1, so each pair has a single level. The three heavier edges each split into one classified level plus Unclassified (jackal → Rapid1898: Remembering + 2 Unclassified; mozway → jackal: Evaluating + Unclassified; chrslg → Aadvik: Evaluating + Unclassified). The per-level panels are included anyway, as the spec suggests, because they show where each level sits in the network.
 - In the whole graph, only **24 of 2,524 answerer-asker pairs** span more than one level. Repeated help between the same two people is rare (week 11), so a "multi-level tutoring relationship" almost never happens.
-- **Creating dominates the dense core.** 14 of the 32 edges (44%) are Creating, against 17% of questions overall. The askers that several regulars have in common tend to ask "how do I make/build/generate …" questions. These are open-ended enough to draw more than one regular answerer.
+- **Creating dominates the dense core.** 14 of the 32 edges (44%) are Creating, against 17% of questions overall. The askers that several regulars have in common tend to ask "how do I make/build/generate …" questions. These are open-ended enough to draw more than one regular answerer. **Caution (added in week 14):** the 14 edges come from only 7 different questions, because one question with several answerers gives several edges, so this is weak evidence.
 
 ## Which levels the top answerers handle
 
